@@ -8,7 +8,7 @@
     <properties>
         <!-- Compile dependencies -->
         <slf4j.version>2.0.20</slf4j.version>
-        <webdrivermanager.version>6.4.0</webdrivermanager.version>
+        <webdrivermanager.version>6.4.1</webdrivermanager.version>
         <extentreports.version>5.1.2</extentreports.version>
 
         <!-- Provided dependencies -->
