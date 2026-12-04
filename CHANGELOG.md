@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.4.0] - 2026-12-07
+### Added
+- Add option for headless browser in case of generic WebDriver type (#680)
+
+### Changed
+- Bump to WebDriverManager 6.4.1 (fix security issues)
+
 
 ## [6.3.2] - 2026-04-24
 ### Changed
