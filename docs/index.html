@@ -783,7 +783,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <h1>Selenium-Jupiter</h1>
 <div class="details">
 <span id="author" class="author">Boni García</span><br>
-<span id="revdate">Version 6.3.2</span>
+<span id="revdate">Version 6.4.0</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -943,7 +943,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <pre class="CodeRay highlight"><code data-lang="xml"><span class="tag">&lt;dependency&gt;</span>
     <span class="tag">&lt;groupId&gt;</span>io.github.bonigarcia<span class="tag">&lt;/groupId&gt;</span>
     <span class="tag">&lt;artifactId&gt;</span>selenium-jupiter<span class="tag">&lt;/artifactId&gt;</span>
-    <span class="tag">&lt;version&gt;</span>6.3.2<span class="tag">&lt;/version&gt;</span>
+    <span class="tag">&lt;version&gt;</span>6.4.0<span class="tag">&lt;/version&gt;</span>
     <span class="tag">&lt;scope&gt;</span>test<span class="tag">&lt;/scope&gt;</span>
 <span class="tag">&lt;/dependency&gt;</span></code></pre>
 </div>
@@ -954,7 +954,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <div class="listingblock">
 <div class="content">
 <pre class="CodeRay highlight"><code data-lang="json"><span class="error">d</span><span class="error">e</span><span class="error">p</span><span class="error">e</span><span class="error">n</span><span class="error">d</span><span class="error">e</span><span class="error">n</span><span class="error">c</span><span class="error">i</span><span class="error">e</span><span class="error">s</span> {
-    <span class="error">t</span><span class="error">e</span><span class="error">s</span><span class="error">t</span><span class="error">I</span><span class="error">m</span><span class="error">p</span><span class="error">l</span><span class="error">e</span><span class="error">m</span><span class="error">e</span><span class="error">n</span><span class="error">t</span><span class="error">a</span><span class="error">t</span><span class="error">i</span><span class="error">o</span><span class="error">n</span><span class="error">(</span><span class="string"><span class="delimiter">&quot;</span><span class="content">io.github.bonigarcia:selenium-jupiter:6.3.2</span><span class="delimiter">&quot;</span></span><span class="error">)</span>
+    <span class="error">t</span><span class="error">e</span><span class="error">s</span><span class="error">t</span><span class="error">I</span><span class="error">m</span><span class="error">p</span><span class="error">l</span><span class="error">e</span><span class="error">m</span><span class="error">e</span><span class="error">n</span><span class="error">t</span><span class="error">a</span><span class="error">t</span><span class="error">i</span><span class="error">o</span><span class="error">n</span><span class="error">(</span><span class="string"><span class="delimiter">&quot;</span><span class="content">io.github.bonigarcia:selenium-jupiter:6.4.0</span><span class="delimiter">&quot;</span></span><span class="error">)</span>
 }</code></pre>
 </div>
 </div>
@@ -1564,7 +1564,7 @@ Notice that the previous example deletes the recording at the end of the test. I
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>@Arguments</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Parameter-level</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">To specify browser arguments (e.g., <code>--headless</code>, <code>--incognito</code>, etc.)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">To specify browser arguments (e.g., <code>--headless</code>, <code>--incognito</code>, etc.). Equivalent global setting: use configuration key <code>sel.jup.headless</code> to enable headless mode for all tests (see <a href="#advanced-configuration">advanced configuration</a>)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>@Preferences</code></p></td>
@@ -1597,6 +1597,18 @@ The annotations marked as <em>parameter-level</em> are applied to a single <em>W
 </div>
 <div class="paragraph">
 <p>The following example shows how to specify options for Chrome. In the first test (called <code>headlessTest</code>), we set the argument <code>--headless</code>, used for headless Chrome (i.e., without GUI). In the second test (<code>webrtcTest</code>), we use two different arguments: <code>--use-fake-device-for-media-stream</code> and <code>--use-fake-ui-for-media-stream</code>, used to fake user media (i.e., camera and microphone) in <a href="https://webrtc.org/">WebRTC</a> applications. In the third test (<code>extensionTest</code>), we add an extension to Chrome using the <code>@Extensions</code> annotation. The value of this field is an extension file that will be searched: i) using value as its relative/absolute path; ii) using value as a file name in the project classpath.</p>
+</div>
+<div class="admonitionblock tip">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-tip" title="Tip"></i>
+</td>
+<td class="content">
+You can also enable headless mode globally (without <code>@Arguments</code>) using the configuration key <code>sel.jup.headless</code> (see <a href="#advanced-configuration">advanced configuration</a>).
+</td>
+</tr>
+</table>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -2090,10 +2102,10 @@ See the <a href="#advanced-configuration">advanced configuration</a> section for
 <span class="keyword">import</span> <span class="include">org.openqa.selenium.By</span>;
 <span class="keyword">import</span> <span class="include">org.openqa.selenium.chrome.ChromeDriver</span>;
 <span class="keyword">import</span> <span class="include">org.openqa.selenium.devtools.DevTools</span>;
-<span class="keyword">import</span> <span class="include">org.openqa.selenium.devtools.v147.dom.model.Rect</span>;
-<span class="keyword">import</span> <span class="include">org.openqa.selenium.devtools.v147.page.Page</span>;
-<span class="keyword">import</span> <span class="include">org.openqa.selenium.devtools.v147.page.Page.GetLayoutMetricsResponse</span>;
-<span class="keyword">import</span> <span class="include">org.openqa.selenium.devtools.v147.page.model.Viewport</span>;
+<span class="keyword">import</span> <span class="include">org.openqa.selenium.devtools.v158.dom.model.Rect</span>;
+<span class="keyword">import</span> <span class="include">org.openqa.selenium.devtools.v158.page.Page</span>;
+<span class="keyword">import</span> <span class="include">org.openqa.selenium.devtools.v158.page.Page.GetLayoutMetricsResponse</span>;
+<span class="keyword">import</span> <span class="include">org.openqa.selenium.devtools.v158.page.model.Viewport</span>;
 <span class="keyword">import</span> <span class="include">org.openqa.selenium.support.ui.ExpectedConditions</span>;
 <span class="keyword">import</span> <span class="include">org.openqa.selenium.support.ui.WebDriverWait</span>;
 
@@ -2469,6 +2481,12 @@ The preference order of these configuration alternatives is (in case of overlapp
 <td class="tableblock halign-left valign-top"><p class="tableblock">Enable the remote access in Docker browsers</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>setHeadless(boolean)</code> <code>enableHeadless()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>sel.jup.headless</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>false</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Enable headless mode for local browsers (i.e., without GUI). Equivalent to passing <code>--headless</code> (Chrome/Edge) or <code>-headless</code> (Firefox) as browser argument</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>setBrowserTemplateJsonFile</code> <code>(String)</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>sel.jup.browser.template.</code> <code>json.file</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>classpath:browsers.json</code></p></td>
@@ -2648,8 +2666,8 @@ The preference order of these configuration alternatives is (in case of overlapp
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 6.3.2<br>
-Updated on 24-04-2026
+Version 6.4.0<br>
+Updated on 07-12-2026
 </div>
 </div>
 </body>
