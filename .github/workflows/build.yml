@@ -30,7 +30,7 @@ jobs:
     - name: Start Xvfb
       run: Xvfb :99 &
     - name: Run tests
-      uses: nick-invision/retry@v3.0.2
+      uses: nick-fields/retry@ce71cc2ab81d554ebbe88c79ab5975992d79ba08 # v3.0.2
       with:
         timeout_minutes: 30
         max_attempts: 3
@@ -45,7 +45,7 @@ jobs:
         -Dsonar.projectKey=io.github.bonigarcia:selenium-jupiter
     - name: Upload coverage to Codecov
       if: success() && !contains(github.ref, 'pull')
-      uses: codecov/codecov-action@v1
+      uses: codecov/codecov-action@29386c70ef20e286228c72b668a06fd0e8399192 # v1
     - name: Store reports
       uses: actions/upload-artifact@v4.6.2
       with:
