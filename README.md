@@ -7,7 +7,7 @@
 [![Backers on Open Collective](https://opencollective.com/selenium-jupiter/backers/badge.svg)](#backers)
 [![Sponsors on Open Collective](https://opencollective.com/selenium-jupiter/sponsors/badge.svg)](#sponsors)
 [![Support badge](https://img.shields.io/badge/stackoverflow-selenium_jupiter-green.svg?logo=stackoverflow)](https://stackoverflow.com/questions/tagged/selenium-jupiter?sort=newest)
-[![Twitter Follow](https://img.shields.io/twitter/follow/boni_gg.svg?style=social)](https://twitter.com/boni_gg)
+[![X](https://img.shields.io/badge/follow-@boni__gg-black?logo=x)](https://x.com/boni_gg)
 
 # [![][Logo]][Selenium-Jupiter]
 
